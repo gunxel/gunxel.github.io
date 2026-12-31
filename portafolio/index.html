@@ -1,489 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portafolio de videojuegos, modelos 3D y asset packs de Gunxel.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portafolio de Gunxel</title>
+<meta name="description" content="Los videos, mods y modelos 3D de Gunxel.">
 
-    <title>Portafolio — Gunxel</title>
+<meta property="og:title" content="Portafolio de Gunxel"><meta property="og:description" content="Los videos, mods y modelos 3D de Gunxel.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://gunxel.github.io/portafolio/">
+<meta property="og:image" content="https://gunxel.github.io/mundo/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../marca_agua_youtube_150.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&display=swap">
+<link rel="stylesheet" href="../mundo/mundo.css?v=7217336f">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="interior" data-inicio="mar" data-raiz="../">
 
-    <script>
-    (() => {
-        const stamp = Date.now();
-        document.write('<link rel="stylesheet" href="/style.css?_asset=' + stamp + '">');
-        document.write('<script src="/script.js?_asset=' + stamp + '" defer><' + '/script>');
-    })();
-    </script>
-
-    <meta name="site-version" content="20261127.66">
-
-    <link rel="icon" type="image/png" href="/marca_agua_youtube_150.png?v=20261127.66">
-
-    <link rel="preload" as="image" href="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/tnt_side.png">
-
-    <link rel="preload" as="image" href="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/tnt_top.png">
-<script>
-    // Comprueba el contenido publicado, incluso si no cambia la versión manual.
-    (() => {
-        const paths = ['index.html', '/style.css', '/script.js'];
-        const fingerprints = new Map();
-        let checking = false;
-        async function checkUpdates() {
-            if (checking || document.hidden || !navigator.onLine) return;
-            checking = true;
-            try {
-                const results = await Promise.all(paths.map(async path => {
-                    const url = new URL(path, document.baseURI);
-                    url.searchParams.set('_check', Date.now());
-                    const response = await fetch(url, {cache: 'no-store'});
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
-                    const body = await response.text();
-                    return [path, body];
-                }));
-                const html = results[0][1];
-                const remote = new DOMParser().parseFromString(html, 'text/html');
-                const version = remote.querySelector('meta[name="site-version"]')?.content;
-                const local = document.querySelector('meta[name="site-version"]')?.content;
-                const changed = (version && local && version !== local) ||
-                    results.some(([path, body]) => fingerprints.has(path) && fingerprints.get(path) !== body);
-                if (changed) {
-                    const url = new URL(location.href);
-                    url.searchParams.set('_refresh', Date.now());
-                    location.replace(url.href);
-                    return;
-                }
-                results.forEach(([path, body]) => fingerprints.set(path, body));
-            } catch (error) {
-                console.debug('Comprobación de actualización no disponible.', error);
-            } finally {
-                checking = false;
-            }
-        }
-        addEventListener('load', checkUpdates, {once:true});
-        setInterval(checkUpdates, 30000);
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) checkUpdates();
-        });
-        addEventListener('pageshow', event => {if (event.persisted) checkUpdates();});
-        addEventListener('online', checkUpdates);
-    })();
-    </script>
-<style>.addon-results .catalog-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px 0 35px}.addon-results .catalog-empty img{display:block;width:clamp(180px,24vw,260px);max-width:100%;height:auto;object-fit:contain}.catalog-empty p{margin:0;color:var(--muted);font-size:18px}.addon-results .catalog-empty[hidden]{display:none!important}</style><style>
-#inicio:has(.portfolio-card){padding:36px 0 48px}.portfolio-card.wrap{width:min(680px,calc(100% - 32px));padding:26px 24px 28px;background:#15172af5;border:3px solid #39364e;border-radius:3px;box-shadow:inset 3px 3px #ffffff13,inset -3px -3px #080914,0 6px #080914,0 0 35px #7755dd22}.portfolio-profile{display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:12px}.portfolio-avatar{width:112px;height:112px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#47416c,#191c30);border:3px solid #79cfff;box-shadow:0 0 16px #79cfff44}.portfolio-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.12);transform-origin:center top}.portfolio-name{font-family:var(--pixel);font-size:19px;letter-spacing:2px;color:#a9dfff}.portfolio-card h1{text-align:center;font-size:clamp(30px,6vw,48px);margin:12px 0}.portfolio-card>p{text-align:center;font-size:16px}.portfolio-card .filters{justify-content:center;margin:22px 0}.portfolio-card .project-grid{grid-template-columns:minmax(0,1fr);gap:14px}.portfolio-card .project{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:stretch}.portfolio-card .project[hidden]{display:none}.portfolio-card .project .visual{height:auto;min-height:124px}.portfolio-card .project .visual::before{font-size:9px;left:5px}.portfolio-card .project-body{padding:8px 8px 4px}.portfolio-card .project-body h3{font-size:24px}.portfolio-card .project-body p{margin-bottom:9px}.portfolio-card .project .status{padding-top:6px}.portfolio-card .project:hover{transform:none}@media(max-width:480px){.portfolio-card.wrap{padding:20px 12px}.portfolio-card .project{grid-template-columns:90px minmax(0,1fr);gap:7px}.portfolio-card .project-body h3{font-size:20px}.portfolio-card .project-body p{font-size:14px}.portfolio-card .project .visual::before{font-size:8px;letter-spacing:0}}
-</style><style>.portfolio-catalog-link{color:inherit;text-decoration:none;cursor:pointer}.portfolio-catalog-link:hover{color:inherit}.portfolio-catalog-link:focus-visible{outline:2px solid var(--item);outline-offset:3px}</style></head>
-
-<body>
-
-    <!-- FONDO ANIMADO DEL NETHER -->
-
-    <canvas id="nether-bg" aria-hidden="true"></canvas>
-
-    <script>
-        (function () {
-            const canvas = document.getElementById('nether-bg');
-            const ctx = canvas.getContext('2d');
-
-            if (!ctx) return;
-
-            const texture = new Image();
-
-            let frame = 0;
-            let ready = false;
-
-            function resize() {
-                canvas.width = Math.max(16, Math.ceil(innerWidth / 16));
-                canvas.height = Math.max(16, Math.ceil(innerHeight / 16));
-
-                ctx.imageSmoothingEnabled = false;
-
-                draw();
-            }
-
-            function draw() {
-                if (!ready) return;
-
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                const s = Math.max(canvas.width, canvas.height);
-
-                ctx.drawImage(
-                    texture,
-                    0,
-                    frame * 16,
-                    16,
-                    16,
-                    (canvas.width - s) / 2,
-                    (canvas.height - s) / 2,
-                    s,
-                    s
-                );
-            }
-
-            texture.onload = function () {
-                ready = true;
-
-                draw();
-
-                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    setInterval(function () {
-                        if (document.hidden) return;
-
-                        frame = (frame + 1) % Math.floor(texture.height / 16);
-
-                        draw();
-                    }, 100);
-                }
-            };
-
-            texture.src = "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/nether_portal.png";
-
-            resize();
-
-            addEventListener('resize', resize, { passive: true });
-        })();
-    </script>
-
-    <header class="header">
-
-        <a class="brand" href="/">
-            <img
-                class="logo-image"
-                src="/marca_agua_youtube_150.png?v=20261127.66"
-                alt=""
-                width="42"
-                height="42"
-            >
-            GUNXEL<span class="accent">.</span>
-        </a>
-
-        <button
-            class="menu"
-            aria-label="Abrir menú"
-            aria-expanded="false"
-            aria-controls="nav"
-        >
-            ☰
-        </button>
-
-        <nav id="nav">
-
-            
-
-            
-
-            <a class="portfolio-nav" href="/portafolio/" aria-current="page">Portafolio</a>
-            <a class="resource-nav" href="/add-ons/">add-ons</a>
-            <a class="resource-nav" href="/packs/">Packs 3D</a>
-
-            <!-- YOUTUBE -->
-
-            <a
-                class="youtube-nav"
-                href="https://www.youtube.com/@Gunxel"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        fill="currentColor"
-                        d="M23 7a3 3 0 0 0-2.1-2.2C19 4.3 12 4.3 12 4.3s-7 0-8.9.5A3 3 0 0 0 1 7a31 31 0 0 0 0 10 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a31 31 0 0 0 0-10Z"
-                    />
-                    <path fill="#e60000" d="m10 8.5 6 3.5-6 3.5Z"/>
-                </svg>
-
-                <span>Canal de Youtube</span>
-            </a>
-
-            <!-- TIKTOK -->
-
-            <a
-                class="social-nav tiktok-nav"
-                href="https://www.tiktok.com/@gunxelmc"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        fill="currentColor"
-                        d="M16.6 0h-4.1v16.4a3.4 3.4 0 1 1-3.4-3.4c.5 0 .9.1 1.3.2V9a7.5 7.5 0 1 0 6.2 7.4V8.1a10 10 0 0 0 5.7 1.8V5.8A5.8 5.8 0 0 1 16.6 0Z"
-                    />
-                </svg>
-
-                TikTok
-            </a>
-
-            <!-- X -->
-
-            <a
-                class="social-nav x-nav"
-                href="https://x.com/GunxelMC"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        fill="currentColor"
-                        d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l7.3-8.5L1.9 2h6.5l4.5 6.8L18.9 2ZM17.8 20h1.7L7.4 3.9H5.6Z"
-                    />
-                </svg>
-
-                X
-            </a>
-
-        </nav>
-
-        <!-- DISCORD -->
-
-        <a
-            class="nav-cta discord-contact"
-            href="https://discord.com/channels/@me"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Discord: gunxelmc"
-        >
-            <svg
-                width="18"
-                height="18"
-                viewBox="0 0 127.14 96.36"
-                aria-hidden="true"
-                style="vertical-align:middle;margin-right:6px"
-            >
-                <path
-                    fill="currentColor"
-                    d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83A97.68 97.68 0 0 0 49 6.83 72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.27 8.14C2.79 32.65-1.71 56.54.53 80.09a105.73 105.73 0 0 0 32.17 16.27 77.7 77.7 0 0 0 6.89-11.31 68.42 68.42 0 0 1-10.84-5.18c.91-.66 1.8-1.34 2.66-2.04a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.67 2.04a68.68 68.68 0 0 1-10.86 5.19 77 77 0 0 0 6.89 11.3A105.25 105.25 0 0 0 126.6 80.1c2.63-27.29-4.49-50.98-18.9-72.03ZM42.45 65.69C36.18 65.69 31 59.98 31 52.96s5.1-12.74 11.41-12.74c6.37 0 11.55 5.78 11.44 12.74 0 7.02-5.1 12.73-11.4 12.73Zm42.24 0c-6.27 0-11.41-5.71-11.41-12.73s5.1-12.74 11.41-12.74c6.37 0 11.55 5.78 11.44 12.74 0 7.02-5.07 12.73-11.44 12.73Z"
-                />
-            </svg>
-
-            Contactar
-        </a>
-
-    </header>
-
-    <!-- CONTENIDO PRINCIPAL -->
-
-    <main id="inicio" style="min-height:65vh"><section id="proyectos" class="wrap section portfolio-card"><div class="portfolio-profile"><div class="portfolio-avatar"><img src="/assets/gunxel-render.png.png" alt="Skin de Gunxel"></div><span class="portfolio-name">GUNXEL</span></div>
-
-            <h1>Mi <span>portafolio</span></h1>
-
-            <p>
-                Soy Gunxel un creador de contenido y desarrollador de add-ons y packs de modelos 3D.
-            </p>
-
-            
-
-            <div class="project-grid">
-<a class="project portfolio-catalog-link" data-category="models" href="/packs/">
-<div class="visual model" data-slot="01 / 3D"><svg viewBox="0 0 260 160" aria-hidden="true"><path d="m130 19 72 36v65l-72 35-72-35V55Z M58 55l72 36 72-36 M130 91v64 M94 37l72 36v65"/></svg></div>
-<div class="project-body"><small>RECURSOS 3D</small><h3>Packs de Modelos 3D</h3><p>Colecciones de modelos 3D para videojuegos y otros proyectos.</p><span class="status">Ver catálogo ↗</span></div></a>
-<a class="project portfolio-catalog-link" data-category="packs" href="/add-ons/">
-<div class="visual pack" data-slot="02 / MINECRAFT"><svg viewBox="0 0 260 160" aria-hidden="true"><path d="M70 40h40V25a20 20 0 0 1 40 0v15h40v38h-15a20 20 0 0 0 0 40h15v28h-40v-15a20 20 0 0 0-40 0v15H70v-40H55a20 20 0 0 1 0-40h15Z" transform="translate(0 8)"/></svg></div>
-<div class="project-body"><small>MINECRAFT BEDROCK Y JAVA</small><h3>Add-ons</h3><p>Complementos y mods para Minecraft.</p><span class="status">Ver catálogo ↗</span></div></a>
+<div id="viaje" aria-hidden="true">
+  <video muted playsinline loop preload="auto" disablepictureinpicture></video>
+  <video muted playsinline loop preload="none" disablepictureinpicture></video>
+  <div class="suelo s0 ve"></div><div class="suelo s1"></div><div class="suelo s2"></div>
 </div>
 
-        </section></main>
+<header>
+  <a href="../" aria-label="Gunxel, inicio"><img src="../marca_agua_youtube_150.png" alt="" width="44" height="44"></a>
+  <nav aria-label="Secciones"><a class="ancho" href="../portafolio/" aria-current="page">Portafolio</a><a href="../add-ons/">Add-ons</a><a href="../packs/">Packs 3D</a><a href="#contacto">Contacto</a></nav>
+</header>
 
-    <!-- FOOTER -->
+<main>
+  <section class="mundo mar ve" data-mundo="mar">
+    <div class="fila"><div>
+      <h1><span class="oculto">Portafolio</span><svg class="bloques" viewBox="0 0 570 53" aria-hidden="true" shape-rendering="crispEdges" style="--w:570"><path fill="#f5dbb6" d="M0 0h10v10h-10z"/><path fill="#fbe6c8" d="M10 0h10v10h-10z"/><path fill="#f5dbb6" d="M20 0h10v10h-10z"/><path fill="#fbe6c8" d="M30 0h10v10h-10z"/><path fill="#f5dbb6" d="M40 0h10v10h-10z"/><path fill="#f5dbb6" d="M0 10h10v10h-10z"/><path fill="#f5dbb6" d="M40 10h10v10h-10z"/><path fill="#f5dbb6" d="M0 20h10v10h-10z"/><path fill="#fff1dc" d="M10 20h10v10h-10z"/><path fill="#fbe6c8" d="M20 20h10v10h-10z"/><path fill="#fff1dc" d="M30 20h10v10h-10z"/><path fill="#f5dbb6" d="M40 20h10v10h-10z"/><path fill="#fff1dc" d="M0 30h10v10h-10z"/><path fill="#fff1dc" d="M0 40h10v10h-10z"/><path fill="#fff1dc" d="M60 0h10v10h-10z"/><path fill="#fbe6c8" d="M70 0h10v10h-10z"/><path fill="#fbe6c8" d="M80 0h10v10h-10z"/><path fill="#fff1dc" d="M90 0h10v10h-10z"/><path fill="#fbe6c8" d="M100 0h10v10h-10z"/><path fill="#f5dbb6" d="M60 10h10v10h-10z"/><path fill="#fff1dc" d="M100 10h10v10h-10z"/><path fill="#f5dbb6" d="M60 20h10v10h-10z"/><path fill="#fff1dc" d="M100 20h10v10h-10z"/><path fill="#fff1dc" d="M60 30h10v10h-10z"/><path fill="#f5dbb6" d="M100 30h10v10h-10z"/><path fill="#fff1dc" d="M60 40h10v10h-10z"/><path fill="#fbe6c8" d="M70 40h10v10h-10z"/><path fill="#fbe6c8" d="M80 40h10v10h-10z"/><path fill="#fff1dc" d="M90 40h10v10h-10z"/><path fill="#fbe6c8" d="M100 40h10v10h-10z"/><path fill="#fff1dc" d="M120 0h10v10h-10z"/><path fill="#fff1dc" d="M130 0h10v10h-10z"/><path fill="#fff1dc" d="M140 0h10v10h-10z"/><path fill="#f5dbb6" d="M150 0h10v10h-10z"/><path fill="#f5dbb6" d="M120 10h10v10h-10z"/><path fill="#fbe6c8" d="M160 10h10v10h-10z"/><path fill="#fff1dc" d="M120 20h10v10h-10z"/><path fill="#fff1dc" d="M130 20h10v10h-10z"/><path fill="#fff1dc" d="M140 20h10v10h-10z"/><path fill="#fff1dc" d="M150 20h10v10h-10z"/><path fill="#fff1dc" d="M120 30h10v10h-10z"/><path fill="#fff1dc" d="M150 30h10v10h-10z"/><path fill="#fff1dc" d="M120 40h10v10h-10z"/><path fill="#fff1dc" d="M160 40h10v10h-10z"/><path fill="#fbe6c8" d="M180 0h10v10h-10z"/><path fill="#fbe6c8" d="M190 0h10v10h-10z"/><path fill="#fff1dc" d="M200 0h10v10h-10z"/><path fill="#f5dbb6" d="M210 0h10v10h-10z"/><path fill="#f5dbb6" d="M220 0h10v10h-10z"/><path fill="#f5dbb6" d="M200 10h10v10h-10z"/><path fill="#fff1dc" d="M200 20h10v10h-10z"/><path fill="#fff1dc" d="M200 30h10v10h-10z"/><path fill="#f5dbb6" d="M200 40h10v10h-10z"/><path fill="#fff1dc" d="M240 0h10v10h-10z"/><path fill="#fbe6c8" d="M250 0h10v10h-10z"/><path fill="#fbe6c8" d="M260 0h10v10h-10z"/><path fill="#fff1dc" d="M270 0h10v10h-10z"/><path fill="#fbe6c8" d="M280 0h10v10h-10z"/><path fill="#fbe6c8" d="M240 10h10v10h-10z"/><path fill="#fff1dc" d="M280 10h10v10h-10z"/><path fill="#fff1dc" d="M240 20h10v10h-10z"/><path fill="#fbe6c8" d="M250 20h10v10h-10z"/><path fill="#fff1dc" d="M260 20h10v10h-10z"/><path fill="#fbe6c8" d="M270 20h10v10h-10z"/><path fill="#fbe6c8" d="M280 20h10v10h-10z"/><path fill="#f5dbb6" d="M240 30h10v10h-10z"/><path fill="#f5dbb6" d="M280 30h10v10h-10z"/><path fill="#fff1dc" d="M240 40h10v10h-10z"/><path fill="#f5dbb6" d="M280 40h10v10h-10z"/><path fill="#f5dbb6" d="M300 0h10v10h-10z"/><path fill="#f5dbb6" d="M310 0h10v10h-10z"/><path fill="#fbe6c8" d="M320 0h10v10h-10z"/><path fill="#fff1dc" d="M330 0h10v10h-10z"/><path fill="#fbe6c8" d="M340 0h10v10h-10z"/><path fill="#fbe6c8" d="M300 10h10v10h-10z"/><path fill="#fbe6c8" d="M300 20h10v10h-10z"/><path fill="#fbe6c8" d="M310 20h10v10h-10z"/><path fill="#f5dbb6" d="M320 20h10v10h-10z"/><path fill="#fbe6c8" d="M330 20h10v10h-10z"/><path fill="#fff1dc" d="M300 30h10v10h-10z"/><path fill="#fbe6c8" d="M300 40h10v10h-10z"/><path fill="#fbe6c8" d="M360 0h10v10h-10z"/><path fill="#f5dbb6" d="M370 0h10v10h-10z"/><path fill="#fff1dc" d="M380 0h10v10h-10z"/><path fill="#fff1dc" d="M390 0h10v10h-10z"/><path fill="#fbe6c8" d="M400 0h10v10h-10z"/><path fill="#fff1dc" d="M360 10h10v10h-10z"/><path fill="#f5dbb6" d="M400 10h10v10h-10z"/><path fill="#fbe6c8" d="M360 20h10v10h-10z"/><path fill="#fbe6c8" d="M400 20h10v10h-10z"/><path fill="#fff1dc" d="M360 30h10v10h-10z"/><path fill="#f5dbb6" d="M400 30h10v10h-10z"/><path fill="#fbe6c8" d="M360 40h10v10h-10z"/><path fill="#fbe6c8" d="M370 40h10v10h-10z"/><path fill="#fbe6c8" d="M380 40h10v10h-10z"/><path fill="#f5dbb6" d="M390 40h10v10h-10z"/><path fill="#fff1dc" d="M400 40h10v10h-10z"/><path fill="#fbe6c8" d="M420 0h10v10h-10z"/><path fill="#fff1dc" d="M420 10h10v10h-10z"/><path fill="#f5dbb6" d="M420 20h10v10h-10z"/><path fill="#fff1dc" d="M420 30h10v10h-10z"/><path fill="#f5dbb6" d="M420 40h10v10h-10z"/><path fill="#fff1dc" d="M430 40h10v10h-10z"/><path fill="#fff1dc" d="M440 40h10v10h-10z"/><path fill="#fff1dc" d="M450 40h10v10h-10z"/><path fill="#fbe6c8" d="M460 40h10v10h-10z"/><path fill="#fbe6c8" d="M480 0h10v10h-10z"/><path fill="#f5dbb6" d="M490 0h10v10h-10z"/><path fill="#fbe6c8" d="M500 0h10v10h-10z"/><path fill="#f5dbb6" d="M490 10h10v10h-10z"/><path fill="#fbe6c8" d="M490 20h10v10h-10z"/><path fill="#fbe6c8" d="M490 30h10v10h-10z"/><path fill="#fff1dc" d="M480 40h10v10h-10z"/><path fill="#f5dbb6" d="M490 40h10v10h-10z"/><path fill="#f5dbb6" d="M500 40h10v10h-10z"/><path fill="#fbe6c8" d="M520 0h10v10h-10z"/><path fill="#fbe6c8" d="M530 0h10v10h-10z"/><path fill="#fff1dc" d="M540 0h10v10h-10z"/><path fill="#fbe6c8" d="M550 0h10v10h-10z"/><path fill="#fff1dc" d="M560 0h10v10h-10z"/><path fill="#fff1dc" d="M520 10h10v10h-10z"/><path fill="#fbe6c8" d="M560 10h10v10h-10z"/><path fill="#f5dbb6" d="M520 20h10v10h-10z"/><path fill="#f5dbb6" d="M560 20h10v10h-10z"/><path fill="#fbe6c8" d="M520 30h10v10h-10z"/><path fill="#fff1dc" d="M560 30h10v10h-10z"/><path fill="#fbe6c8" d="M520 40h10v10h-10z"/><path fill="#fbe6c8" d="M530 40h10v10h-10z"/><path fill="#f5dbb6" d="M540 40h10v10h-10z"/><path fill="#f5dbb6" d="M550 40h10v10h-10z"/><path fill="#fff1dc" d="M560 40h10v10h-10z"/><path fill="#a8623f" d="M10 10h10v3h-10zM20 10h10v3h-10zM30 10h10v3h-10zM10 30h10v3h-10zM20 30h10v3h-10zM30 30h10v3h-10zM40 30h10v3h-10zM0 50h10v3h-10zM70 10h10v3h-10zM80 10h10v3h-10zM90 10h10v3h-10zM60 50h10v3h-10zM70 50h10v3h-10zM80 50h10v3h-10zM90 50h10v3h-10zM100 50h10v3h-10zM130 10h10v3h-10zM140 10h10v3h-10zM150 10h10v3h-10zM160 20h10v3h-10zM130 30h10v3h-10zM140 30h10v3h-10zM150 40h10v3h-10zM120 50h10v3h-10zM160 50h10v3h-10zM180 10h10v3h-10zM190 10h10v3h-10zM210 10h10v3h-10zM220 10h10v3h-10zM200 50h10v3h-10zM250 10h10v3h-10zM260 10h10v3h-10zM270 10h10v3h-10zM250 30h10v3h-10zM260 30h10v3h-10zM270 30h10v3h-10zM240 50h10v3h-10zM280 50h10v3h-10zM310 10h10v3h-10zM320 10h10v3h-10zM330 10h10v3h-10zM340 10h10v3h-10zM310 30h10v3h-10zM320 30h10v3h-10zM330 30h10v3h-10zM300 50h10v3h-10zM370 10h10v3h-10zM380 10h10v3h-10zM390 10h10v3h-10zM360 50h10v3h-10zM370 50h10v3h-10zM380 50h10v3h-10zM390 50h10v3h-10zM400 50h10v3h-10zM420 50h10v3h-10zM430 50h10v3h-10zM440 50h10v3h-10zM450 50h10v3h-10zM460 50h10v3h-10zM480 10h10v3h-10zM500 10h10v3h-10zM480 50h10v3h-10zM490 50h10v3h-10zM500 50h10v3h-10zM530 10h10v3h-10zM540 10h10v3h-10zM550 10h10v3h-10zM520 50h10v3h-10zM530 50h10v3h-10zM540 50h10v3h-10zM550 50h10v3h-10zM560 50h10v3h-10z"/><path fill="#fff" opacity=".55" d="M0 0h10v1.4h-10zM10 0h10v1.4h-10zM20 0h10v1.4h-10zM30 0h10v1.4h-10zM40 0h10v1.4h-10zM10 20h10v1.4h-10zM20 20h10v1.4h-10zM30 20h10v1.4h-10zM60 0h10v1.4h-10zM70 0h10v1.4h-10zM80 0h10v1.4h-10zM90 0h10v1.4h-10zM100 0h10v1.4h-10zM70 40h10v1.4h-10zM80 40h10v1.4h-10zM90 40h10v1.4h-10zM120 0h10v1.4h-10zM130 0h10v1.4h-10zM140 0h10v1.4h-10zM150 0h10v1.4h-10zM160 10h10v1.4h-10zM130 20h10v1.4h-10zM140 20h10v1.4h-10zM150 20h10v1.4h-10zM160 40h10v1.4h-10zM180 0h10v1.4h-10zM190 0h10v1.4h-10zM200 0h10v1.4h-10zM210 0h10v1.4h-10zM220 0h10v1.4h-10zM240 0h10v1.4h-10zM250 0h10v1.4h-10zM260 0h10v1.4h-10zM270 0h10v1.4h-10zM280 0h10v1.4h-10zM250 20h10v1.4h-10zM260 20h10v1.4h-10zM270 20h10v1.4h-10zM300 0h10v1.4h-10zM310 0h10v1.4h-10zM320 0h10v1.4h-10zM330 0h10v1.4h-10zM340 0h10v1.4h-10zM310 20h10v1.4h-10zM320 20h10v1.4h-10zM330 20h10v1.4h-10zM360 0h10v1.4h-10zM370 0h10v1.4h-10zM380 0h10v1.4h-10zM390 0h10v1.4h-10zM400 0h10v1.4h-10zM370 40h10v1.4h-10zM380 40h10v1.4h-10zM390 40h10v1.4h-10zM420 0h10v1.4h-10zM430 40h10v1.4h-10zM440 40h10v1.4h-10zM450 40h10v1.4h-10zM460 40h10v1.4h-10zM480 0h10v1.4h-10zM490 0h10v1.4h-10zM500 0h10v1.4h-10zM480 40h10v1.4h-10zM500 40h10v1.4h-10zM520 0h10v1.4h-10zM530 0h10v1.4h-10zM540 0h10v1.4h-10zM550 0h10v1.4h-10zM560 0h10v1.4h-10zM530 40h10v1.4h-10zM540 40h10v1.4h-10zM550 40h10v1.4h-10z"/></svg></h1>
+      <p class="lema">Los videos, mods y modelos que he hecho</p>
+    </div></div>
+  </section>
 
-    <footer class="site-footer">
+  <section class="piso mar"><div class="banda">
+    <a data-video href="https://www.youtube.com/watch?v=C3i12xifnyA" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="grande" data-video-foto="grande" src="https://i.ytimg.com/vi/C3i12xifnyA/maxresdefault.jpg" alt="" width="1280" height="720"></a>
+    <div>
+      <p class="datos">Mi último video</p>
+      <h2 data-video-titulo>Sobreviví al TRIÁNGULO de las BERMUDAS en Minecraft</h2>
+      <div class="botones"><a class="boton" data-video href="https://www.youtube.com/watch?v=C3i12xifnyA" target="_blank" rel="noopener">Ver el video</a><a class="enlace" href="https://www.youtube.com/@Gunxel" target="_blank" rel="noopener">Ir a mi canal</a></div>
+    </div>
+  </div></section>
 
-        <div class="wrap footer-grid">
+  <section class="piso selva"><div class="banda alreves">
+    <a href="../add-ons/" tabindex="-1" aria-hidden="true"><img class="grande" src="../mundo/mod-anaconda.webp" alt="" width="1280" height="720"></a>
+    <div>
+      <p class="datos">Mod gratis para Minecraft Java</p>
+      <h2>Lost in the Amazon</h2>
+      <p>Una aventura con historia en el Amazonas, con ruinas, trampas y una anaconda gigante de tres cabezas</p>
+      <div class="botones"><a class="boton" href="../add-ons/">Conocer el mod</a></div>
+    </div>
+  </div></section>
 
-            <!-- IDENTIDAD -->
+  <section class="piso nieve"><div class="banda">
+    <a href="../packs/" tabindex="-1" aria-hidden="true"><img class="grande" src="../mundo/pack.webp" alt="" width="640" height="508" style="aspect-ratio:14/9"></a>
+    <div>
+      <p class="datos">Pack de 30 modelos 3D</p>
+      <h2>Cozy Christmas &amp; Winter Pack</h2>
+      <p>Casa de jengibre, pinos, trineo, reno y más para armar un pueblo navideño</p>
+      <div class="botones"><a class="boton" href="../packs/">Ver el pack</a></div>
+    </div>
+  </div></section>
 
-            <div class="footer-identity">
-
-                <a class="brand" href="/">
-
-                    <img
-                        class="logo-image"
-                        src="/marca_agua_youtube_150.png?v=20261127.66"
-                        alt=""
-                        width="36"
-                        height="36"
-                    >
-
-                    GUNXEL<span class="accent">.</span>
-
-                </a>
-
-                <p>
-                    Creador de contenido y desarrollador.
-                    Minecraft, videojuegos, arte 3D
-                    y recursos para creadores.
-                </p>
-
-            </div>
-
-            <!-- NAVEGACIÓN -->
-
-            <div class="footer-column">
-
-                <h3>Explorar</h3>
-
-                <a href="/">Inicio</a>
-                <a href="/portafolio/">Portafolio</a>
-                <a href="/add-ons/">Add-ons</a>
-                <a href="/#latest-video-card">Contenido</a>
-
-            </div>
-
-            <!-- REDES SOCIALES -->
-
-            <div class="footer-column">
-
-                <h3>Redes sociales</h3>
-
-                <a
-                    href="https://www.youtube.com/@Gunxel"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    YouTube ↗
-                </a>
-
-                <a
-                    href="https://www.tiktok.com/@gunxelmc"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    TikTok ↗
-                </a>
-
-                <a
-                    href="https://x.com/GunxelMC"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    X ↗
-                </a>
-
-                
-
-            </div>
-
-            <!-- COLABORACIONES -->
-
-            <div class="footer-column">
-
-                <h3>Contacto, comisiones y colaboraciones</h3>
-
-                
-
-                <a
-                    class="button footer-discord discord-contact"
-                    href="https://discord.com/channels/@me"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Contactar por Discord
-                </a>
-
-                <small>gunxelmc</small>
-
-            </div>
-
-        </div>
-
-        <!-- COPYRIGHT -->
-
-        <div class="wrap footer-bottom">
-
-            <small>
-                © <span id="year">2026</span> Gunxel.
-                Todos los derechos reservados.
-            </small>
-
-            <a href="#inicio">Volver arriba ↑</a>
-
-        </div>
-
-    </footer>
-
-    <!-- VENTANA DE CONTACTO DISCORD -->
-
-    <dialog
-        id="discord-dialog"
-        style="
-            width:min(420px,calc(100% - 32px));
-            padding:24px;
-            border:1px solid #7861b9;
-            border-radius:16px;
-            background:#111426;
-            color:#f3f4ff;
-        "
-    >
-
-        <form method="dialog">
-
-            <button
-                aria-label="Cerrar"
-                style="
-                    float:right;
-                    background:none;
-                    color:inherit;
-                    border:0;
-                    font-size:24px;
-                "
-            >
-                ×
-            </button>
-
-        </form>
-
-        <h3 style="font-size:26px;margin-bottom:12px">
-            Contactar por Discord
-        </h3>
-
-        <p>Agrega mi usuario en Discord:</p>
-
-        <input
-            id="discord-user"
-            aria-label="Usuario de Discord"
-            readonly
-            value="gunxelmc"
-            style="
-                width:100%;
-                padding:12px;
-                margin:12px 0;
-                background:#090b17;
-                color:inherit;
-                border:1px solid #7861b9;
-                border-radius:8px;
-                font:inherit;
-            "
-        >
-
-        <p id="discord-status" role="status" aria-live="polite"></p>
-
-        <div class="actions">
-
-            <button
-                type="button"
-                class="button primary"
-                id="discord-copy-confirm"
-            >
-                Copiar usuario
-            </button>
-
-            <a
-                class="button secondary"
-                href="https://discord.com/channels/@me"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Abrir Discord ↗
-            </a>
-
-        </div>
-
-    </dialog>
-
-    <style>
-        #discord-dialog::backdrop {
-            background: #000b;
-        }
-    </style>
-
-<script>addEventListener('DOMContentLoaded',()=>{if(new URLSearchParams(location.search).get('categoria')==='packs')document.querySelectorAll('.portfolio-card .project').forEach(p=>{p.hidden=p.dataset.category!=='packs'})});</script></body>
+  <section class="piso mar" id="contacto"><div class="medida contacto"><div><h2>¿Tienes un proyecto en mente?</h2><p>Hago mods y modelos 3D por encargo, escríbeme por Discord</p></div><div><div class="botones"><button class="boton copiar" type="button">Copiar mi usuario</button><strong class="usuario">gunxelmc</strong></div><p role="status" class="pie aviso"></p></div></div></section>
+</main>
+<footer><nav class="redes" aria-label="Más enlaces"><a class="enlace" href="../">Inicio</a><a class="enlace" href="../portafolio/">Portafolio</a><a class="enlace" href="https://www.youtube.com/@Gunxel" target="_blank" rel="noopener">YouTube</a><a class="enlace" href="https://www.tiktok.com/@gunxelmc" target="_blank" rel="noopener">TikTok</a><a class="enlace" href="https://x.com/GunxelMC" target="_blank" rel="noopener">X</a></nav><small>© 2026 Gunxel</small></footer>
+<script src="../mundo/viaje.js?v=7217336f"></script>
+</body>
 </html>

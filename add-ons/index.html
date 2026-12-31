@@ -1,488 +1,90 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Mis add-ons para Minecraft.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Add-ons de Gunxel</title>
+<meta name="description" content="Mods y add-ons para Minecraft hechos por Gunxel, como Lost in the Amazon.">
 
-    <title>Mis add-ons — Gunxel</title>
+<meta property="og:title" content="Add-ons de Gunxel"><meta property="og:description" content="Mods y add-ons para Minecraft hechos por Gunxel, como Lost in the Amazon.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://gunxel.github.io/add-ons/">
+<meta property="og:image" content="https://gunxel.github.io/mundo/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../marca_agua_youtube_150.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&display=swap">
+<link rel="stylesheet" href="../mundo/mundo.css?v=7217336f">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="interior" data-inicio="selva" data-raiz="../">
 
-    <script>
-    (() => {
-        const stamp = Date.now();
-        document.write('<link rel="stylesheet" href="/style.css?_asset=' + stamp + '">');
-        document.write('<script src="/script.js?_asset=' + stamp + '" defer><' + '/script>');
-    })();
-    </script>
-
-    <meta name="site-version" content="20261127.65">
-
-    <link rel="icon" type="image/png" href="/marca_agua_youtube_150.png?v=20261127.65">
-
-    <link rel="preload" as="image" href="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/tnt_side.png">
-
-    <link rel="preload" as="image" href="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/tnt_top.png">
-<script>
-    // Comprueba el contenido publicado, incluso si no cambia la versión manual.
-    (() => {
-        const paths = ['index.html', '/style.css', '/script.js'];
-        const fingerprints = new Map();
-        let checking = false;
-        async function checkUpdates() {
-            if (checking || document.hidden || !navigator.onLine) return;
-            checking = true;
-            try {
-                const results = await Promise.all(paths.map(async path => {
-                    const url = new URL(path, document.baseURI);
-                    url.searchParams.set('_check', Date.now());
-                    const response = await fetch(url, {cache: 'no-store'});
-                    if (!response.ok) throw new Error('HTTP ' + response.status);
-                    const body = await response.text();
-                    return [path, body];
-                }));
-                const html = results[0][1];
-                const remote = new DOMParser().parseFromString(html, 'text/html');
-                const version = remote.querySelector('meta[name="site-version"]')?.content;
-                const local = document.querySelector('meta[name="site-version"]')?.content;
-                const changed = (version && local && version !== local) ||
-                    results.some(([path, body]) => fingerprints.has(path) && fingerprints.get(path) !== body);
-                if (changed) {
-                    const url = new URL(location.href);
-                    url.searchParams.set('_refresh', Date.now());
-                    location.replace(url.href);
-                    return;
-                }
-                results.forEach(([path, body]) => fingerprints.set(path, body));
-            } catch (error) {
-                console.debug('Comprobación de actualización no disponible.', error);
-            } finally {
-                checking = false;
-            }
-        }
-        addEventListener('load', checkUpdates, {once:true});
-        setInterval(checkUpdates, 30000);
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) checkUpdates();
-        });
-        addEventListener('pageshow', event => {if (event.persisted) checkUpdates();});
-        addEventListener('online', checkUpdates);
-    })();
-    </script>
-<style>.addon-results .catalog-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:24px 0 35px}.addon-results .catalog-empty img{display:block;width:clamp(180px,24vw,260px);max-width:100%;height:auto;object-fit:contain}.catalog-empty p{margin:0;color:var(--muted);font-size:18px}.addon-results .catalog-empty[hidden]{display:none!important}</style><style>.addon-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:30px}.addon-catalog .addon-heading h1{margin:0}.addon-heading .addon-custom-request{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;background:#5865f2;color:#fff;border:2px solid #7984ff;border-radius:4px;box-shadow:inset 0 2px #ffffff24,0 3px #252e85;font-size:16px;line-height:1.25;text-align:center}.addon-heading .addon-custom-request:hover{background:#4752c4;color:#fff}.addon-custom-request svg{flex-shrink:0;margin:0!important}@media(max-width:650px){.addon-heading{align-items:flex-start;flex-direction:column;gap:14px}.addon-heading .addon-custom-request{max-width:100%}}</style><style>.pack-cover{display:grid;place-items:center;aspect-ratio:315/250;overflow:hidden;background:linear-gradient(145deg,#253e4d,#18302f);border:2px solid #080a16;text-align:center}.pack-cover img{width:100%;height:100%;object-fit:cover;grid-area:1/1}.pack-cover-fallback{grid-area:1/1;font-size:27px;color:#fff;line-height:1.2;padding:12px}.pack-cover-fallback small{font-size:15px;color:#b8e7dd}.pack-view{align-self:stretch;text-align:center;margin-top:auto;background:#fa5c5c;color:#fff;border:2px solid #ff8989;border-radius:4px;padding:9px 12px;box-shadow:0 3px #9e3030}.pack-view:hover{background:#e94d4d;color:#fff}.pack-item h3{margin-bottom:20px}</style><style>.pack-cover{position:relative}.pack-new-label{position:absolute;top:9px;left:9px;z-index:2;display:inline-block;padding:4px 10px;background:#3c8527;color:#fff;font-family:"Pixelify Sans",monospace;font-size:19px;font-weight:700;line-height:1.2;letter-spacing:.5px;border:2px solid #173e0b;border-radius:0;box-shadow:inset 2px 2px #79c64d,inset -2px -3px #215a13,2px 3px #0008;text-shadow:2px 2px #15390d;pointer-events:none}</style><style>.amazon-item .pack-view{background:#f16436;border-color:#ff9065;box-shadow:0 3px #9e3a1e}.amazon-item .amazon-free{color:#79cfff;font-size:20px;margin-bottom:12px}.amazon-item .pack-cover{aspect-ratio:16/9}.amazon-item .pack-cover img{object-fit:cover}</style><style>/* Tarjeta de catálogo completamente pulsable */.pack-item{cursor:pointer}.pack-item .pack-view::after{content:"";position:absolute;inset:0;z-index:3}.pack-item:focus-within{border-color:var(--item);outline:2px solid var(--item);outline-offset:3px}</style></head>
-
-<body>
-
-    <!-- FONDO ANIMADO DEL NETHER -->
-
-    <canvas id="nether-bg" aria-hidden="true"></canvas>
-
-    <script>
-        (function () {
-            const canvas = document.getElementById('nether-bg');
-            const ctx = canvas.getContext('2d');
-
-            if (!ctx) return;
-
-            const texture = new Image();
-
-            let frame = 0;
-            let ready = false;
-
-            function resize() {
-                canvas.width = Math.max(16, Math.ceil(innerWidth / 16));
-                canvas.height = Math.max(16, Math.ceil(innerHeight / 16));
-
-                ctx.imageSmoothingEnabled = false;
-
-                draw();
-            }
-
-            function draw() {
-                if (!ready) return;
-
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                const s = Math.max(canvas.width, canvas.height);
-
-                ctx.drawImage(
-                    texture,
-                    0,
-                    frame * 16,
-                    16,
-                    16,
-                    (canvas.width - s) / 2,
-                    (canvas.height - s) / 2,
-                    s,
-                    s
-                );
-            }
-
-            texture.onload = function () {
-                ready = true;
-
-                draw();
-
-                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    setInterval(function () {
-                        if (document.hidden) return;
-
-                        frame = (frame + 1) % Math.floor(texture.height / 16);
-
-                        draw();
-                    }, 100);
-                }
-            };
-
-            texture.src = "https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/nether_portal.png";
-
-            resize();
-
-            addEventListener('resize', resize, { passive: true });
-        })();
-    </script>
-
-    <header class="header">
-
-        <a class="brand" href="/">
-            <img
-                class="logo-image"
-                src="/marca_agua_youtube_150.png?v=20261127.65"
-                alt=""
-                width="42"
-                height="42"
-            >
-            GUNXEL<span class="accent">.</span>
-        </a>
-
-        <button
-            class="menu"
-            aria-label="Abrir menú"
-            aria-expanded="false"
-            aria-controls="nav"
-        >
-            ☰
-        </button>
-
-        <nav id="nav">
-
-            
-
-            
-
-            <a class="portfolio-nav" href="/portafolio/">Portafolio</a>
-            <a class="resource-nav" href="/add-ons/" aria-current="page">add-ons</a>
-            <a class="resource-nav" href="/packs/">Packs 3D</a>
-
-            <!-- YOUTUBE -->
-
-            <a
-                class="youtube-nav"
-                href="https://www.youtube.com/@Gunxel"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        fill="currentColor"
-                        d="M23 7a3 3 0 0 0-2.1-2.2C19 4.3 12 4.3 12 4.3s-7 0-8.9.5A3 3 0 0 0 1 7a31 31 0 0 0 0 10 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5A3 3 0 0 0 23 17a31 31 0 0 0 0-10Z"
-                    />
-                    <path fill="#e60000" d="m10 8.5 6 3.5-6 3.5Z"/>
-                </svg>
-
-                <span>Canal de Youtube</span>
-            </a>
-
-            <!-- TIKTOK -->
-
-            <a
-                class="social-nav tiktok-nav"
-                href="https://www.tiktok.com/@gunxelmc"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        fill="currentColor"
-                        d="M16.6 0h-4.1v16.4a3.4 3.4 0 1 1-3.4-3.4c.5 0 .9.1 1.3.2V9a7.5 7.5 0 1 0 6.2 7.4V8.1a10 10 0 0 0 5.7 1.8V5.8A5.8 5.8 0 0 1 16.6 0Z"
-                    />
-                </svg>
-
-                TikTok
-            </a>
-
-            <!-- X -->
-
-            <a
-                class="social-nav x-nav"
-                href="https://x.com/GunxelMC"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        fill="currentColor"
-                        d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.5 22H2.3l7.3-8.5L1.9 2h6.5l4.5 6.8L18.9 2ZM17.8 20h1.7L7.4 3.9H5.6Z"
-                    />
-                </svg>
-
-                X
-            </a>
-
-        </nav>
-
-        <!-- DISCORD -->
-
-        <a
-            class="nav-cta discord-contact"
-            href="https://discord.com/channels/@me"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Discord: gunxelmc"
-        >
-            <svg
-                width="18"
-                height="18"
-                viewBox="0 0 127.14 96.36"
-                aria-hidden="true"
-                style="vertical-align:middle;margin-right:6px"
-            >
-                <path
-                    fill="currentColor"
-                    d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83A97.68 97.68 0 0 0 49 6.83 72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.27 8.14C2.79 32.65-1.71 56.54.53 80.09a105.73 105.73 0 0 0 32.17 16.27 77.7 77.7 0 0 0 6.89-11.31 68.42 68.42 0 0 1-10.84-5.18c.91-.66 1.8-1.34 2.66-2.04a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.67 2.04a68.68 68.68 0 0 1-10.86 5.19 77 77 0 0 0 6.89 11.3A105.25 105.25 0 0 0 126.6 80.1c2.63-27.29-4.49-50.98-18.9-72.03ZM42.45 65.69C36.18 65.69 31 59.98 31 52.96s5.1-12.74 11.41-12.74c6.37 0 11.55 5.78 11.44 12.74 0 7.02-5.1 12.73-11.4 12.73Zm42.24 0c-6.27 0-11.41-5.71-11.41-12.73s5.1-12.74 11.41-12.74c6.37 0 11.55 5.78 11.44 12.74 0 7.02-5.07 12.73-11.44 12.73Z"
-                />
-            </svg>
-
-            Contactar
-        </a>
-
-    </header>
-
-    <!-- CONTENIDO PRINCIPAL -->
-
-    <main id="inicio" class="wrap addon-catalog"><div class="addon-heading"><h1>Mis <span>add-ons</span></h1><a class="button discord-contact addon-custom-request" href="https://discord.com/channels/@me" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog"><svg
-                width="18"
-                height="18"
-                viewBox="0 0 127.14 96.36"
-                aria-hidden="true"
-                style="vertical-align:middle;margin-right:6px"
-            >
-                <path
-                    fill="currentColor"
-                    d="M107.7 8.07A105.15 105.15 0 0 0 81.47 0a72.06 72.06 0 0 0-3.36 6.83A97.68 97.68 0 0 0 49 6.83 72.37 72.37 0 0 0 45.64 0a105.89 105.89 0 0 0-26.27 8.14C2.79 32.65-1.71 56.54.53 80.09a105.73 105.73 0 0 0 32.17 16.27 77.7 77.7 0 0 0 6.89-11.31 68.42 68.42 0 0 1-10.84-5.18c.91-.66 1.8-1.34 2.66-2.04a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.67 2.04a68.68 68.68 0 0 1-10.86 5.19 77 77 0 0 0 6.89 11.3A105.25 105.25 0 0 0 126.6 80.1c2.63-27.29-4.49-50.98-18.9-72.03ZM42.45 65.69C36.18 65.69 31 59.98 31 52.96s5.1-12.74 11.41-12.74c6.37 0 11.55 5.78 11.44 12.74 0 7.02-5.1 12.73-11.4 12.73Zm42.24 0c-6.27 0-11.41-5.71-11.41-12.73s5.1-12.74 11.41-12.74c6.37 0 11.55 5.78 11.44 12.74 0 7.02-5.07 12.73-11.44 12.73Z"
-                />
-            </svg><span>Quiero un add-on personalizado</span></a></div>
-<div class="addon-editions" role="group" aria-label="Edición de Minecraft">
-<button type="button" class="addon-edition active" data-edition="all" aria-pressed="true">Todos</button>
-<button type="button" class="addon-edition" data-edition="bedrock" aria-pressed="false">Minecraft Bedrock</button>
-<button type="button" class="addon-edition" data-edition="java" aria-pressed="false">Minecraft Java</button>
+<div id="viaje" aria-hidden="true">
+  <video muted playsinline loop preload="auto" disablepictureinpicture></video>
+  <video muted playsinline loop preload="none" disablepictureinpicture></video>
+  <div class="suelo s0"></div><div class="suelo s1 ve"></div><div class="suelo s2"></div>
 </div>
-<section class="addon-results" aria-label="Catálogo de add-ons"><div class="project-grid" id="addon-grid"><article class="project pack-item amazon-item" data-edition="java" data-category="packs" hidden><a class="pack-cover" href="https://www.curseforge.com/minecraft/mc-mods/lost-in-the-amazon" target="_blank" rel="noopener noreferrer"><span class="pack-new-label">¡NUEVO!</span><img src="/assets/lost-in-the-amazon-cover.png" alt="Lost in the Amazon" width="630" height="500" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://media.forgecdn.net/attachments/2282/623/01-jaguar-del-campamento-png.png'}else if(this.dataset.fallback==='1'){this.dataset.fallback='2';this.src='https://i.ytimg.com/vi/3jQFupujtT4/hqdefault.jpg'}"></a><div class="project-body"><small>MINECRAFT JAVA · FABRIC 26.3</small><h3>Lost in the Amazon</h3><p>Explora el Amazonas, descubre ruinas y enfréntate a una anaconda gigante de tres cabezas.</p><span class="amazon-free">Gratis</span><a class="button pack-view" href="https://www.curseforge.com/minecraft/mc-mods/lost-in-the-amazon" target="_blank" rel="noopener noreferrer">Descargar en CurseForge ↗</a></div></article></div><div id="addon-empty" class="catalog-empty"><img src="/assets/gunxel-confundido.webp?v=20261127.65" alt="" width="600" height="548"><p id="addon-empty-message" role="status">Próximamente: add-ons para Minecraft Bedrock.</p></div></section>
-<script>
-(()=>{let edition='all';const editions=document.querySelectorAll('.addon-edition'),empty=document.getElementById('addon-empty');function render(){let count=0;document.querySelectorAll('#addon-grid [data-edition]').forEach(card=>{const match=edition==='all'||card.dataset.edition===edition;card.hidden=!match;if(match)count++;});empty.hidden=count>0;document.getElementById('addon-empty-message').textContent=edition==='all'?'No hay add-ons publicados.':'No hay add-ons publicados para Minecraft '+(edition==='bedrock'?'Bedrock':'Java')+'.';}function select(group,button){group.forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});}editions.forEach(b=>b.addEventListener('click',()=>{edition=b.dataset.edition;select(editions,b);render();}));render();})();
-</script></main>
 
-    <!-- FOOTER -->
+<header>
+  <a href="../" aria-label="Gunxel, inicio"><img src="../marca_agua_youtube_150.png" alt="" width="44" height="44"></a>
+  <nav aria-label="Secciones"><a class="ancho" href="../portafolio/">Portafolio</a><a href="../add-ons/" aria-current="page">Add-ons</a><a href="../packs/">Packs 3D</a><a href="#contacto">Contacto</a></nav>
+</header>
 
-    <footer class="site-footer">
+<main>
+  <section class="mundo selva ve" data-mundo="selva">
+    <div class="fila"><div>
+      <h1><span class="oculto">Add-ons</span><svg class="bloques" viewBox="0 0 390 53" aria-hidden="true" shape-rendering="crispEdges" style="--w:390"><path fill="#fbc52c" d="M0 0h10v10h-10z"/><path fill="#ffd23f" d="M10 0h10v10h-10z"/><path fill="#fbc52c" d="M20 0h10v10h-10z"/><path fill="#f2b41c" d="M30 0h10v10h-10z"/><path fill="#ffd23f" d="M40 0h10v10h-10z"/><path fill="#ffd23f" d="M0 10h10v10h-10z"/><path fill="#f2b41c" d="M40 10h10v10h-10z"/><path fill="#ffd23f" d="M0 20h10v10h-10z"/><path fill="#fbc52c" d="M10 20h10v10h-10z"/><path fill="#f2b41c" d="M20 20h10v10h-10z"/><path fill="#ffd23f" d="M30 20h10v10h-10z"/><path fill="#f2b41c" d="M40 20h10v10h-10z"/><path fill="#ffd23f" d="M0 30h10v10h-10z"/><path fill="#ffd23f" d="M40 30h10v10h-10z"/><path fill="#ffd23f" d="M0 40h10v10h-10z"/><path fill="#fbc52c" d="M40 40h10v10h-10z"/><path fill="#fbc52c" d="M60 0h10v10h-10z"/><path fill="#ffd23f" d="M70 0h10v10h-10z"/><path fill="#ffd23f" d="M80 0h10v10h-10z"/><path fill="#ffd23f" d="M90 0h10v10h-10z"/><path fill="#f2b41c" d="M60 10h10v10h-10z"/><path fill="#fbc52c" d="M100 10h10v10h-10z"/><path fill="#ffd23f" d="M60 20h10v10h-10z"/><path fill="#f2b41c" d="M100 20h10v10h-10z"/><path fill="#ffd23f" d="M60 30h10v10h-10z"/><path fill="#ffd23f" d="M100 30h10v10h-10z"/><path fill="#f2b41c" d="M60 40h10v10h-10z"/><path fill="#f2b41c" d="M70 40h10v10h-10z"/><path fill="#f2b41c" d="M80 40h10v10h-10z"/><path fill="#ffd23f" d="M90 40h10v10h-10z"/><path fill="#f2b41c" d="M120 0h10v10h-10z"/><path fill="#f2b41c" d="M130 0h10v10h-10z"/><path fill="#fbc52c" d="M140 0h10v10h-10z"/><path fill="#ffd23f" d="M150 0h10v10h-10z"/><path fill="#ffd23f" d="M120 10h10v10h-10z"/><path fill="#ffd23f" d="M160 10h10v10h-10z"/><path fill="#f2b41c" d="M120 20h10v10h-10z"/><path fill="#ffd23f" d="M160 20h10v10h-10z"/><path fill="#fbc52c" d="M120 30h10v10h-10z"/><path fill="#fbc52c" d="M160 30h10v10h-10z"/><path fill="#ffd23f" d="M120 40h10v10h-10z"/><path fill="#f2b41c" d="M130 40h10v10h-10z"/><path fill="#ffd23f" d="M140 40h10v10h-10z"/><path fill="#f2b41c" d="M150 40h10v10h-10z"/><path fill="#fbc52c" d="M180 20h10v10h-10z"/><path fill="#f2b41c" d="M190 20h10v10h-10z"/><path fill="#f2b41c" d="M200 20h10v10h-10z"/><path fill="#ffd23f" d="M220 0h10v10h-10z"/><path fill="#ffd23f" d="M230 0h10v10h-10z"/><path fill="#f2b41c" d="M240 0h10v10h-10z"/><path fill="#f2b41c" d="M250 0h10v10h-10z"/><path fill="#f2b41c" d="M260 0h10v10h-10z"/><path fill="#ffd23f" d="M220 10h10v10h-10z"/><path fill="#fbc52c" d="M260 10h10v10h-10z"/><path fill="#ffd23f" d="M220 20h10v10h-10z"/><path fill="#f2b41c" d="M260 20h10v10h-10z"/><path fill="#f2b41c" d="M220 30h10v10h-10z"/><path fill="#ffd23f" d="M260 30h10v10h-10z"/><path fill="#f2b41c" d="M220 40h10v10h-10z"/><path fill="#ffd23f" d="M230 40h10v10h-10z"/><path fill="#f2b41c" d="M240 40h10v10h-10z"/><path fill="#ffd23f" d="M250 40h10v10h-10z"/><path fill="#fbc52c" d="M260 40h10v10h-10z"/><path fill="#f2b41c" d="M280 0h10v10h-10z"/><path fill="#f2b41c" d="M320 0h10v10h-10z"/><path fill="#fbc52c" d="M280 10h10v10h-10z"/><path fill="#fbc52c" d="M290 10h10v10h-10z"/><path fill="#fbc52c" d="M320 10h10v10h-10z"/><path fill="#f2b41c" d="M280 20h10v10h-10z"/><path fill="#fbc52c" d="M300 20h10v10h-10z"/><path fill="#fbc52c" d="M320 20h10v10h-10z"/><path fill="#fbc52c" d="M280 30h10v10h-10z"/><path fill="#ffd23f" d="M310 30h10v10h-10z"/><path fill="#ffd23f" d="M320 30h10v10h-10z"/><path fill="#f2b41c" d="M280 40h10v10h-10z"/><path fill="#ffd23f" d="M320 40h10v10h-10z"/><path fill="#ffd23f" d="M340 0h10v10h-10z"/><path fill="#f2b41c" d="M350 0h10v10h-10z"/><path fill="#fbc52c" d="M360 0h10v10h-10z"/><path fill="#f2b41c" d="M370 0h10v10h-10z"/><path fill="#fbc52c" d="M380 0h10v10h-10z"/><path fill="#fbc52c" d="M340 10h10v10h-10z"/><path fill="#f2b41c" d="M340 20h10v10h-10z"/><path fill="#fbc52c" d="M350 20h10v10h-10z"/><path fill="#fbc52c" d="M360 20h10v10h-10z"/><path fill="#f2b41c" d="M370 20h10v10h-10z"/><path fill="#ffd23f" d="M380 20h10v10h-10z"/><path fill="#ffd23f" d="M380 30h10v10h-10z"/><path fill="#f2b41c" d="M340 40h10v10h-10z"/><path fill="#fbc52c" d="M350 40h10v10h-10z"/><path fill="#ffd23f" d="M360 40h10v10h-10z"/><path fill="#fbc52c" d="M370 40h10v10h-10z"/><path fill="#ffd23f" d="M380 40h10v10h-10z"/><path fill="#94590c" d="M10 10h10v3h-10zM20 10h10v3h-10zM30 10h10v3h-10zM10 30h10v3h-10zM20 30h10v3h-10zM30 30h10v3h-10zM0 50h10v3h-10zM40 50h10v3h-10zM70 10h10v3h-10zM80 10h10v3h-10zM90 10h10v3h-10zM100 40h10v3h-10zM60 50h10v3h-10zM70 50h10v3h-10zM80 50h10v3h-10zM90 50h10v3h-10zM130 10h10v3h-10zM140 10h10v3h-10zM150 10h10v3h-10zM160 40h10v3h-10zM120 50h10v3h-10zM130 50h10v3h-10zM140 50h10v3h-10zM150 50h10v3h-10zM180 30h10v3h-10zM190 30h10v3h-10zM200 30h10v3h-10zM230 10h10v3h-10zM240 10h10v3h-10zM250 10h10v3h-10zM220 50h10v3h-10zM230 50h10v3h-10zM240 50h10v3h-10zM250 50h10v3h-10zM260 50h10v3h-10zM290 20h10v3h-10zM300 30h10v3h-10zM310 40h10v3h-10zM280 50h10v3h-10zM320 50h10v3h-10zM350 10h10v3h-10zM360 10h10v3h-10zM370 10h10v3h-10zM380 10h10v3h-10zM340 30h10v3h-10zM350 30h10v3h-10zM360 30h10v3h-10zM370 30h10v3h-10zM340 50h10v3h-10zM350 50h10v3h-10zM360 50h10v3h-10zM370 50h10v3h-10zM380 50h10v3h-10z"/><path fill="#fff" opacity=".55" d="M0 0h10v1.4h-10zM10 0h10v1.4h-10zM20 0h10v1.4h-10zM30 0h10v1.4h-10zM40 0h10v1.4h-10zM10 20h10v1.4h-10zM20 20h10v1.4h-10zM30 20h10v1.4h-10zM60 0h10v1.4h-10zM70 0h10v1.4h-10zM80 0h10v1.4h-10zM90 0h10v1.4h-10zM100 10h10v1.4h-10zM70 40h10v1.4h-10zM80 40h10v1.4h-10zM90 40h10v1.4h-10zM120 0h10v1.4h-10zM130 0h10v1.4h-10zM140 0h10v1.4h-10zM150 0h10v1.4h-10zM160 10h10v1.4h-10zM130 40h10v1.4h-10zM140 40h10v1.4h-10zM150 40h10v1.4h-10zM180 20h10v1.4h-10zM190 20h10v1.4h-10zM200 20h10v1.4h-10zM220 0h10v1.4h-10zM230 0h10v1.4h-10zM240 0h10v1.4h-10zM250 0h10v1.4h-10zM260 0h10v1.4h-10zM230 40h10v1.4h-10zM240 40h10v1.4h-10zM250 40h10v1.4h-10zM280 0h10v1.4h-10zM320 0h10v1.4h-10zM290 10h10v1.4h-10zM300 20h10v1.4h-10zM310 30h10v1.4h-10zM340 0h10v1.4h-10zM350 0h10v1.4h-10zM360 0h10v1.4h-10zM370 0h10v1.4h-10zM380 0h10v1.4h-10zM350 20h10v1.4h-10zM360 20h10v1.4h-10zM370 20h10v1.4h-10zM380 20h10v1.4h-10zM340 40h10v1.4h-10zM350 40h10v1.4h-10zM360 40h10v1.4h-10zM370 40h10v1.4h-10z"/></svg></h1>
+      <p class="lema">Lleva la aventura de mis videos a tu propio Minecraft</p>
+    </div></div>
+  </section>
 
-        <div class="wrap footer-grid">
+  <section class="piso selva">
+    <div class="filtros" role="group" aria-label="Versión de Minecraft">
+      <button type="button" value="todo" aria-pressed="true">Todos</button>
+      <button type="button" value="bedrock" aria-pressed="false" data-vacio="Todavía no hay add-ons para Bedrock, vienen en camino">Bedrock</button>
+      <button type="button" value="java" aria-pressed="false">Java</button>
+    </div>
 
-            <!-- IDENTIDAD -->
-
-            <div class="footer-identity">
-
-                <a class="brand" href="/">
-
-                    <img
-                        class="logo-image"
-                        src="/marca_agua_youtube_150.png?v=20261127.65"
-                        alt=""
-                        width="36"
-                        height="36"
-                    >
-
-                    GUNXEL<span class="accent">.</span>
-
-                </a>
-
-                <p>
-                    Creador de contenido y desarrollador.
-                    Minecraft, videojuegos, arte 3D
-                    y recursos para creadores.
-                </p>
-
-            </div>
-
-            <!-- NAVEGACIÓN -->
-
-            <div class="footer-column">
-
-                <h3>Explorar</h3>
-
-                <a href="/">Inicio</a>
-                <a href="/portafolio/">Portafolio</a>
-                <a href="/add-ons/">Add-ons</a>
-                <a href="/#latest-video-card">Contenido</a>
-
-            </div>
-
-            <!-- REDES SOCIALES -->
-
-            <div class="footer-column">
-
-                <h3>Redes sociales</h3>
-
-                <a
-                    href="https://www.youtube.com/@Gunxel"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    YouTube ↗
-                </a>
-
-                <a
-                    href="https://www.tiktok.com/@gunxelmc"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    TikTok ↗
-                </a>
-
-                <a
-                    href="https://x.com/GunxelMC"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    X ↗
-                </a>
-
-                
-
-            </div>
-
-            <!-- COLABORACIONES -->
-
-            <div class="footer-column">
-
-                <h3>Contacto, comisiones y colaboraciones</h3>
-
-                
-
-                <a
-                    class="button footer-discord discord-contact"
-                    href="https://discord.com/channels/@me"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Contactar por Discord
-                </a>
-
-                <small>gunxelmc</small>
-
-            </div>
-
+    <article class="obra" data-tipo="java">
+      <div>
+        <img class="grande" src="../mundo/mod-anaconda.webp" alt="La anaconda gigante de tres cabezas sale de la laguna" width="1280" height="720">
+        <div class="tiras">
+          <button type="button" aria-pressed="true"><img src="../mundo/mod-anaconda.webp" alt="La anaconda gigante de tres cabezas sale de la laguna" width="1280" height="720"></button>
+          <button type="button" aria-pressed="false"><img src="../mundo/mod-campamento.webp" alt="Un jaguar en el campamento de noche" width="1280" height="720"></button>
+          <button type="button" aria-pressed="false"><img src="../mundo/mod-trampas.webp" alt="Pasillo con trampas dentro del templo" width="1280" height="720"></button>
+          <button type="button" aria-pressed="false"><img src="../mundo/mod-ciudad.webp" alt="La Ciudad de Oro en medio de la selva" width="1280" height="720"></button>
         </div>
+      </div>
+      <div class="texto">
+        <p class="datos">Gratis para Minecraft Java 26.3 con Fabric</p>
+        <h2>Lost in the Amazon</h2>
+        <p>Estás perdido en lo más profundo del Amazonas y algo te vigila debajo del agua. Es una aventura con historia para un jugador.</p>
+        <ul>
+          <li>Explora campamentos, ríos, ruinas y lugares escondidos</li>
+          <li>Sigue los mapas y las pistas de la expedición</li>
+          <li>Enfrenta jaguares y una anaconda gigante de tres cabezas</li>
+          <li>Entra a un templo antiguo lleno de trampas</li>
+          <li>El Dr. Vargas te guía por la radio con voz en español</li>
+          <li>Descubre el misterio de la Ciudad de Oro</li>
+        </ul>
+        <div class="botones"><a class="boton" href="https://www.curseforge.com/minecraft/mc-mods/lost-in-the-amazon" target="_blank" rel="noopener">Descargar en CurseForge</a><a class="enlace" href="https://www.youtube.com/watch?v=3jQFupujtT4" target="_blank" rel="noopener">Ver el video</a></div>
+      </div>
+      <div class="pasos" style="grid-column:1/-1;margin-top:clamp(10px,2vw,28px)">
+        <h3>Cómo empezar a jugar</h3>
+        <ol>
+          <li><span>Instala Fabric y Fabric API para Minecraft Java 26.3</span></li>
+          <li><span>Pon el archivo del mod en tu carpeta <code>mods</code></span></li>
+          <li><span>Crea un mundo nuevo y elige el tipo de mundo Amazon</span></li>
+          <li><span>Entra, abre el chat y escribe <code>/amazon start</code></span></li>
+        </ol>
+        <p>Usa siempre un mundo nuevo, porque la aventura cambia el terreno mientras avanzas</p>
+      </div>
+    </article>
 
-        <!-- COPYRIGHT -->
+    <div class="vacio" hidden><img src="../assets/gunxel-confundido.webp" alt="" width="600" height="548"><p role="status"></p></div>
+  </section>
 
-        <div class="wrap footer-bottom">
-
-            <small>
-                © <span id="year">2026</span> Gunxel.
-                Todos los derechos reservados.
-            </small>
-
-            <a href="#inicio">Volver arriba ↑</a>
-
-        </div>
-
-    </footer>
-
-    <!-- VENTANA DE CONTACTO DISCORD -->
-
-    <dialog
-        id="discord-dialog"
-        style="
-            width:min(420px,calc(100% - 32px));
-            padding:24px;
-            border:1px solid #7861b9;
-            border-radius:16px;
-            background:#111426;
-            color:#f3f4ff;
-        "
-    >
-
-        <form method="dialog">
-
-            <button
-                aria-label="Cerrar"
-                style="
-                    float:right;
-                    background:none;
-                    color:inherit;
-                    border:0;
-                    font-size:24px;
-                "
-            >
-                ×
-            </button>
-
-        </form>
-
-        <h3 style="font-size:26px;margin-bottom:12px">
-            Contactar por Discord
-        </h3>
-
-        <p>Agrega mi usuario en Discord:</p>
-
-        <input
-            id="discord-user"
-            aria-label="Usuario de Discord"
-            readonly
-            value="gunxelmc"
-            style="
-                width:100%;
-                padding:12px;
-                margin:12px 0;
-                background:#090b17;
-                color:inherit;
-                border:1px solid #7861b9;
-                border-radius:8px;
-                font:inherit;
-            "
-        >
-
-        <p id="discord-status" role="status" aria-live="polite"></p>
-
-        <div class="actions">
-
-            <button
-                type="button"
-                class="button primary"
-                id="discord-copy-confirm"
-            >
-                Copiar usuario
-            </button>
-
-            <a
-                class="button secondary"
-                href="https://discord.com/channels/@me"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Abrir Discord ↗
-            </a>
-
-        </div>
-
-    </dialog>
-
-    <style>
-        #discord-dialog::backdrop {
-            background: #000b;
-        }
-    </style>
-
+  <section class="piso mar" id="contacto"><div class="medida contacto"><div><h2>¿Quieres un <span style="white-space:nowrap">add-on</span> hecho para ti?</h2><p>Cuéntame tu idea por Discord y vemos cómo hacerla</p></div><div><div class="botones"><button class="boton copiar" type="button">Copiar mi usuario</button><strong class="usuario">gunxelmc</strong></div><p role="status" class="pie aviso"></p></div></div></section>
+</main>
+<footer><nav class="redes" aria-label="Más enlaces"><a class="enlace" href="../">Inicio</a><a class="enlace" href="../portafolio/">Portafolio</a><a class="enlace" href="https://www.youtube.com/@Gunxel" target="_blank" rel="noopener">YouTube</a><a class="enlace" href="https://www.tiktok.com/@gunxelmc" target="_blank" rel="noopener">TikTok</a><a class="enlace" href="https://x.com/GunxelMC" target="_blank" rel="noopener">X</a></nav><small>© 2026 Gunxel</small></footer>
+<script src="../mundo/viaje.js?v=7217336f"></script>
 </body>
 </html>
