@@ -12,7 +12,6 @@
   ];
   const MUNDOS = $$('.mundo').map(s => TODOS.find(m => m.id === s.dataset.mundo));
   const secciones = $$('.mundo');
-  const enlaces = $$('nav a');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const archivo = new URL(matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'viaje-celular.mp4' : 'viaje.mp4', AQUI).href;
   let [cerca, otro] = $$('#viaje video');
@@ -51,7 +50,6 @@
     meta = i; llego = false; desde = performance.now();
     document.body.dataset.ahora = secciones[i].dataset.mundo;
     secciones.forEach((s, n) => s.classList.toggle('ve', n === i));
-    enlaces.forEach(a => a.hash === '#' + secciones[i].id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     if (!listo) return;
     const m = MUNDOS[i], falta = (m.de - cuadro() + TOTAL) % TOTAL;
     if (dentro(m, cuadro())) return;

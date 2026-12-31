@@ -117,6 +117,10 @@ main{position:relative;z-index:1}
 .interior header{position:absolute}
 .interior .mundo{padding-bottom:clamp(48px,8vh,84px)}
 .interior #viaje{height:80lvh}
+/* contacto: una sola escena a pantalla completa */
+.interior .mundo.sola{min-height:100svh}
+.interior:has(.sola) #viaje{height:100lvh}
+.sola .lema{max-width:36ch}
 html:has(.interior){scroll-snap-type:none}
 .piso{position:relative;padding:clamp(40px,6vw,84px) var(--orilla) clamp(52px,7vw,104px);background:var(--fondo)}
 .piso::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 4px);height:44px;background:var(--borde) 0 100%/864px 44px repeat-x;clip-path:inset(3px 0 0);pointer-events:none}
