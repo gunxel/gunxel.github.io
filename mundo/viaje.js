@@ -5,16 +5,16 @@
   const FPS = 24, TOTAL = 648;
   // Cuadros del video donde vive cada mundo. Al terminar la nieve el video vuelve al mar.
   const TODOS = [
-    {id: 'mar',      de: 0,   a: 140, suelo: 0},
-    {id: 'selva',    ini: 250, de: 196, a: 342, suelo: 1},
-    {id: 'nieve',    ini: 470, de: 400, a: 560, suelo: 2},
-    {id: 'contacto', de: 0,   a: 140, suelo: 0},
+    {id: 'mar',      de: 0,   a: 140},
+    {id: 'selva',    ini: 250, de: 196, a: 342},
+    {id: 'nieve',    ini: 470, de: 400, a: 560},
+    {id: 'contacto', de: 0,   a: 140},
   ];
   const MUNDOS = $$('.mundo').map(s => TODOS.find(m => m.id === s.dataset.mundo));
   const secciones = $$('.mundo');
-  const suelos = $$('.suelo'), enlaces = $$('nav a');
+  const enlaces = $$('nav a');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const archivo = new URL(matchMedia('(max-width: 760px)').matches ? 'viaje-celular.mp4' : 'viaje.mp4', AQUI).href;
+  const archivo = new URL(matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'viaje-celular.mp4' : 'viaje.mp4', AQUI).href;
   let [cerca, otro] = $$('#viaje video');
   let meta = 0, llego = true, ocupado = false, desde = 0, durmiendo = false, listo = false;
 
@@ -24,8 +24,6 @@
 
   function mostrar() {
     llego = true; cerca.playbackRate = 1;
-    secciones.forEach((s, i) => s.classList.toggle('ve', i === meta));
-    suelos.forEach((s, i) => s.classList.toggle('ve', i === MUNDOS[meta].suelo));
   }
 
   // Cambia de punto del video fundiendo una copia con la otra.
@@ -49,11 +47,12 @@
 
   function ir(i) {
     if (i === meta) return;
-    if (!listo) { meta = i; mostrar(); return; }
     const baja = i > meta;
     meta = i; llego = false; desde = performance.now();
-    secciones.forEach(s => s.classList.remove('ve'));
+    document.body.dataset.ahora = secciones[i].dataset.mundo;
+    secciones.forEach((s, n) => s.classList.toggle('ve', n === i));
     enlaces.forEach(a => a.hash === '#' + secciones[i].id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    if (!listo) return;
     const m = MUNDOS[i], falta = (m.de - cuadro() + TOTAL) % TOTAL;
     if (dentro(m, cuadro())) return;
     if (quieto || !baja) saltar(m.de + 2);
@@ -90,6 +89,23 @@
   const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) ir(secciones.indexOf(e.target)); }), {rootMargin: '-50% 0px -50% 0px'});
   secciones.forEach(s => ojo.observe(s));
 
+  // Con mouse: al dejar de girar la rueda, la pagina sigue hacia donde ibas y termina en una seccion completa.
+  // En pantallas tactiles eso ya lo hace el navegador.
+  if (secciones.length > 1 && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.documentElement.style.scrollSnapType = 'none';
+    const altos = () => secciones.map(s => Math.round(s.getBoundingClientRect().top + scrollY));
+    let base = scrollY, espera;
+    const asentar = () => {
+      const y = scrollY, t = altos();
+      const larga = secciones.some((s, i) => y > t[i] && y + innerHeight < t[i] + s.offsetHeight - 2);
+      if (larga || t.some(v => Math.abs(v - y) < 3)) { base = y; return; }
+      const va = y - base, cerca = t.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
+      const fin = Math.abs(va) < innerHeight * .05 ? cerca : va > 0 ? t.find(v => v > y) ?? t[t.length - 1] : [...t].reverse().find(v => v < y) ?? 0;
+      scrollTo({top: fin, behavior: quieto ? 'auto' : 'smooth'});
+    };
+    addEventListener('scroll', () => { clearTimeout(espera); espera = setTimeout(asentar, 110); }, {passive: true});
+    addEventListener('resize', () => { base = altos()[meta]; scrollTo({top: base, behavior: 'instant'}); });
+  }
   // Ultimo video: el mismo archivo que el repositorio ya actualiza solo.
   if ($$('[data-video]').length) fetch(new URL('latest-video.json', RAIZ), {cache: 'no-cache'}).then(r => r.json()).then(v => {
     if (!/^[\w-]{11}$/.test(v.id) || typeof v.title !== 'string') return;
