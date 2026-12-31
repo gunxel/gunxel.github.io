@@ -1,6 +1,7 @@
 {
   const AQUI = new URL('.', document.currentScript.src), RAIZ = new URL(document.body.dataset.raiz || './', location.href);
   const $$ = s => [...document.querySelectorAll(s)];
+  const EN = document.documentElement.lang === 'en';
   const FPS = 24, TOTAL = 648;
   // Cuadros del video donde vive cada mundo. Al terminar la nieve el video vuelve al mar.
   const TODOS = [
@@ -101,6 +102,13 @@
     });
   }).catch(() => {});
 
+  // Idioma: recuerda el que se eligio y, en la portada, sigue en el mismo mundo
+  const elegir = a => {
+    try { localStorage.setItem('idioma', a.lang); } catch {}
+    if (secciones[meta].id) a.hash = secciones[meta].id;
+  };
+  $$('.idiomas a').forEach(a => ['click', 'auxclick'].forEach(e => a.addEventListener(e, () => elegir(a))));
+
   // Fotos de cada trabajo
   $$('.tiras button').forEach(b => {
     b.addEventListener('click', () => {
@@ -126,7 +134,7 @@
 
   $$('.copiar').forEach(b => b.addEventListener('click', async () => {
     const caja = b.closest('.contacto') || b.closest('.mundo'), aviso = caja.querySelector('.aviso');
-    try { await navigator.clipboard.writeText('gunxelmc'); aviso.textContent = 'Copiado, búscame así en Discord'; }
-    catch { getSelection().selectAllChildren(caja.querySelector('.usuario')); aviso.textContent = 'Ya quedó seleccionado, cópialo y búscame en Discord'; }
+    try { await navigator.clipboard.writeText('gunxelmc'); aviso.textContent = EN ? 'Copied, find me on Discord with this name' : 'Copiado, búscame así en Discord'; }
+    catch { getSelection().selectAllChildren(caja.querySelector('.usuario')); aviso.textContent = EN ? 'It is selected now, copy it and find me on Discord' : 'Ya quedó seleccionado, cópialo y búscame en Discord'; }
   }));
 }

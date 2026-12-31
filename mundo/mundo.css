@@ -25,6 +25,12 @@ header nav{display:flex;gap:clamp(4px,1.6vw,22px)}
 header nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 8px;font-weight:700;text-decoration:none;text-shadow:0 1px 6px #1a0d2499}
 header nav a::after{content:"";position:absolute;left:8px;right:8px;bottom:6px;height:4px;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .3s steps(6)}
 header nav a:hover::after,header nav a[aria-current]::after{transform:none}
+.idiomas{display:flex;clip-path:var(--corte)}
+.idiomas:focus-within{clip-path:none}
+header nav{margin-left:auto}
+.idiomas a{display:grid;place-items:center;min-width:42px;height:38px;padding:0 6px;font-weight:800;font-size:15px;text-decoration:none;background:#1a0d2499;color:#fff3e2}
+.idiomas a:hover{background:#1a0d24cc}
+.idiomas a[aria-current]{background:#fff3e2;color:#2a1526}
 
 /* cada mundo */
 main{position:relative;z-index:1}
@@ -63,7 +69,8 @@ main{position:relative;z-index:1}
   [data-inicio=nieve] #viaje{background-color:#e6f0fc;background-image:url(nieve-celular.webp)}
   header nav .ancho{display:none}
   #viaje video{object-position:50% 50%;top:-8lvh}
-  header{padding-bottom:26px}header img{width:38px;height:38px}
+  .idiomas a[aria-current]{display:none}
+  header{gap:8px;padding-bottom:26px}header img{width:38px;height:38px}
   header nav a{font-size:15px;padding:0 7px}header nav a::after{left:7px;right:7px}
   .mundo{padding-bottom:max(20px,env(safe-area-inset-bottom))}
   .fila{grid-template-columns:minmax(0,1fr);gap:16px}
